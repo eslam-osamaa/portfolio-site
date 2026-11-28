@@ -40,3 +40,4 @@ textarea{min-height:90px;resize:vertical}
 .row img{width:64px;height:40px;object-fit:cover;border-radius:8px;background:var(--soft)}.row div{flex:1;min-width:0}.row small{color:var(--mute)}
 .msg{margin-top:10px;color:var(--mute)}.err{color:#d33}
 .preview{margin-top:10px;max-width:240px;border-radius:12px;display:block}
+.hero .hi{font-size:18px;font-weight:600;color:var(--fg);margin:0 0 6px}
