@@ -29,7 +29,10 @@ h2{font-size:22px;margin:0 0 18px;display:flex;align-items:center;gap:10px}h2:be
 .links{display:flex;gap:14px;font-weight:600;font-size:14px;flex-wrap:wrap}.links a{border-bottom:2px solid var(--acc)}
 .skills{display:flex;gap:8px;flex-wrap:wrap}.skills span{border:1px solid var(--line);padding:6px 14px;border-radius:99px;background:var(--card)}
 .band{max-width:none;background:var(--soft)}.band>*{max-width:992px;margin-left:auto;margin-right:auto}
-.contact{display:flex;gap:14px;flex-wrap:wrap}.contact a{border-bottom:2px solid var(--acc);font-weight:600}
+.contact{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.contact a.gh{border-bottom:2px solid var(--acc);font-weight:600}
+.contact .icon{display:inline-flex;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;align-items:center;justify-content:center;background:var(--card);transition:border-color .15s,box-shadow .15s,transform .15s}
+.contact .icon svg{width:22px;height:22px;fill:var(--fg)}
+.contact .icon:hover{border-color:var(--acc);box-shadow:0 6px 16px rgba(142,197,242,.35);transform:translateY(-2px)}
 .empty{color:var(--mute);border:1px dashed var(--acc);border-radius:16px;padding:28px;text-align:center}
 /* admin */
 .wrap{max-width:720px;margin:0 auto;padding:24px}
@@ -41,3 +44,4 @@ textarea{min-height:90px;resize:vertical}
 .msg{margin-top:10px;color:var(--mute)}.err{color:#d33}
 .preview{margin-top:10px;max-width:240px;border-radius:12px;display:block}
 .hero .hi{font-size:18px;font-weight:600;color:var(--fg);margin:0 0 6px}
+.contact .muted{color:var(--mute);font-size:14px}
