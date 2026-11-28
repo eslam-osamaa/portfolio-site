@@ -27,8 +27,8 @@ export default function Site(){
  const clinks=[['whatsapp',safe(contact.whatsapp)],['email',contact.email?'mailto:'+contact.email:null],['linkedin',safe(contact.linkedin)],['github',safe(contact.github)]].filter(x=>x[1]);
  return <>
   <header><div className="in"><b>Eslam Osama</b><nav><a href="#work">Work</a>{exp.length>0&&<a href="#experience" className="hide-sm">Experience</a>}{courses.length>0&&<a href="#courses" className="hide-sm">Courses</a>}<a href="#about">About</a><a href="#contact">Contact</a><ThemeToggle/></nav></div></header>
-  <section className="hero" id="about"><div><p className="kicker">Full-Stack Developer · Egypt</p><p className="hi">Hi, I'm Eslam Osama</p><h1>I build clean, fast web apps.</h1>
-   <p>Full-stack developer from Gamasa, Dakahlia, Egypt. I build responsive front ends with Vue and React, and back ends with ASP.NET Core and SQL Server.</p>
+  <section className="hero" id="about"><div><p className="kicker">Front-End Developer · Egypt</p><p className="hi">Hi, I'm Eslam Osama</p><h1>I build clean, fast web apps.</h1>
+   <p>Front-end developer from Gamasa, Dakahlia, Egypt. I build responsive, fast interfaces with Vue and React, and I also work with ASP.NET Core and SQL Server.</p>
    <div className="cta"><a className="solid" href="#work">See my work</a><a href="#contact">Get in touch</a><a href="/Eslam-Osama-CV.pdf" download="Eslam-Osama-CV.pdf">Download CV</a></div></div>
    <div className="photo"><img src={photo} alt="Eslam Osama"/></div></section>
   <section id="work"><h2>Work</h2><div className="grid">
