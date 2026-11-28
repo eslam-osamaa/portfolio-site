@@ -16,15 +16,17 @@ function Card({p}){
    {p.tags?.length>0&&<div className="tags">{p.tags.map(t=><i key={t}>{t}</i>)}</div>}
    <div className="links">{links.map(([l,u])=><a key={l} href={u} target="_blank" rel="noopener noreferrer">{l}</a>)}</div></div></article>}
 export default function Site(){
- const [list,setList]=useState(null),[err,setErr]=useState(false),[skills,setSkills]=useState(DEFAULT_SKILLS),[photo,setPhoto]=useState('/me.jpg'),[contact,setContact]=useState({});
+ const [list,setList]=useState(null),[err,setErr]=useState(false),[skills,setSkills]=useState(DEFAULT_SKILLS),[photo,setPhoto]=useState('/me.jpg'),[contact,setContact]=useState({}),[courses,setCourses]=useState([]),[exp,setExp]=useState([]);
  useEffect(()=>{
   fetch(API+'/api/skills').then(r=>r.json()).then(l=>Array.isArray(l)&&setSkills(l)).catch(()=>{});
   fetch(API+'/api/profile').then(r=>r.json()).then(p=>p&&p.photo&&setPhoto(p.photo)).catch(()=>{});
+  fetch(API+'/api/courses').then(r=>r.json()).then(l=>Array.isArray(l)&&setCourses(l)).catch(()=>{});
+  fetch(API+'/api/experience').then(r=>r.json()).then(l=>Array.isArray(l)&&setExp(l)).catch(()=>{});
   fetch(API+'/api/contact').then(r=>r.json()).then(c=>c&&setContact(c)).catch(()=>{});
   fetch(API+'/api/projects').then(r=>r.json()).then(setList).catch(()=>setErr(true))},[]);
  const clinks=[['whatsapp',safe(contact.whatsapp)],['email',contact.email?'mailto:'+contact.email:null],['linkedin',safe(contact.linkedin)],['github',safe(contact.github)]].filter(x=>x[1]);
  return <>
-  <header><div className="in"><b>Eslam Osama</b><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><ThemeToggle/></nav></div></header>
+  <header><div className="in"><b>Eslam Osama</b><nav><a href="#work">Work</a>{exp.length>0&&<a href="#experience" className="hide-sm">Experience</a>}{courses.length>0&&<a href="#courses" className="hide-sm">Courses</a>}<a href="#about">About</a><a href="#contact">Contact</a><ThemeToggle/></nav></div></header>
   <section className="hero" id="about"><div><p className="kicker">Full-Stack Developer · Egypt</p><p className="hi">Hi, I'm Eslam Osama</p><h1>I build clean, fast web apps.</h1>
    <p>Full-stack developer from Gamasa, Dakahlia, Egypt. I build responsive front ends with Vue and React, and back ends with ASP.NET Core and SQL Server.</p>
    <div className="cta"><a className="solid" href="#work">See my work</a><a href="#contact">Get in touch</a></div></div>
@@ -33,6 +35,13 @@ export default function Site(){
    {err?<div className="empty" style={{gridColumn:'1/-1'}}>Could not load projects.</div>
    :list&&list.length===0?<div className="empty" style={{gridColumn:'1/-1'}}>Projects are coming soon.</div>
    :(list||[]).map(p=><Card key={p.id} p={p}/>)}</div></section>
+  {exp.length>0&&<section id="experience"><h2>Experience</h2><div className="tl">
+   {exp.map(e=><article className="tli" key={e.id}><div className="tlh"><h3>{e.role}</h3>{e.period&&<span className="when">{e.period}</span>}</div>
+    <div className="org">{e.company}</div>{e.description&&<p>{e.description}</p>}</article>)}</div></section>}
+  {courses.length>0&&<section id="courses"><h2>Courses</h2><div className="grid2">
+   {courses.map(c=>{const u=safe(c.url);return <article className="card cc" key={c.id}><h3>{c.title}</h3>
+    {(c.provider||c.date)&&<div className="org">{[c.provider,c.date].filter(Boolean).join(' · ')}</div>}
+    {c.description&&<p>{c.description}</p>}{u&&<div className="links"><a href={u} target="_blank" rel="noopener noreferrer">Certificate</a></div>}</article>})}</div></section>}
   <section className="band"><h2>Skills</h2><div className="skills">{skills.map(s=><span key={s.id}>{s.name}</span>)}</div></section>
   <section id="contact"><h2>Contact</h2><div className="contact">
    {clinks.map(([k,u])=>

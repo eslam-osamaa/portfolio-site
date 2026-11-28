@@ -45,3 +45,11 @@ textarea{min-height:90px;resize:vertical}
 .preview{margin-top:10px;max-width:240px;border-radius:12px;display:block}
 .hero .hi{font-size:18px;font-weight:600;color:var(--fg);margin:0 0 6px}
 .contact .muted{color:var(--mute);font-size:14px}
+.tl{display:grid;gap:14px;border-left:3px solid var(--acc);padding-left:18px}
+.tli{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 6px 22px rgba(30,80,130,.08)}
+.tlh{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;align-items:baseline}.tlh h3{font-size:17px}
+.when{color:var(--mute);font-size:13px;background:var(--soft);border:1px solid var(--line);padding:2px 10px;border-radius:99px}
+.org{color:var(--mute);font-weight:600;margin-top:4px;font-size:14px}.tli p,.cc p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.grid2{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:760px){.grid2{grid-template-columns:repeat(2,1fr)}}
+.cc{padding:16px}.cc h3{font-size:17px}.cc .links{margin-top:12px}
+@media(max-width:620px){.hide-sm{display:none}nav{gap:12px}}
