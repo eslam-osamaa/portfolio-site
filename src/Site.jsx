@@ -27,7 +27,7 @@ export default function Site(){
   fetch(API+'/api/projects').then(r=>r.json()).then(setList).catch(()=>setErr(true))},[]);
  const clinks=[['whatsapp',safe(contact.whatsapp)],['email',contact.email?'mailto:'+contact.email:null],['linkedin',safe(contact.linkedin)],['github',safe(contact.github)]].filter(x=>x[1]);
  return <>
-  <header><div className="in"><b>Eslam Osama</b><nav><a href="#work">Work</a>{exp.length>0&&<a href="#experience" className="hide-sm">Experience</a>}{courses.length>0&&<a href="#courses" className="hide-sm">Courses</a>}<a href="#about">About</a><a href="#contact">Contact</a><ThemeToggle/></nav></div></header>
+  <header><div className="in"><a className="brand" href="#about"><img className="logo l-light" src="/logo-light.svg" alt="" width="30" height="30"/><img className="logo l-dark" src="/logo-dark.svg" alt="" width="30" height="30"/><b>Eslam Osama</b></a><nav><a href="#work">Work</a>{exp.length>0&&<a href="#experience" className="hide-sm">Experience</a>}{courses.length>0&&<a href="#courses" className="hide-sm">Courses</a>}<a href="#about">About</a><a href="#contact">Contact</a><ThemeToggle/></nav></div></header>
   <section className="hero" id="about"><div><p className="kicker">Full-Stack Developer · Egypt</p><p className="hi">Hi, I'm Eslam Osama</p><h1>I build web apps end to end.</h1>
    <p>Full-stack developer from Gamasa, Dakahlia, Egypt. I build responsive interfaces with React and Vue, and back ends with ASP.NET Core and SQL Server.</p>
    <div className="cta"><a className="solid" href="#work">See my work</a><a href="#contact">Get in touch</a><a href="https://eslam-osama-api.pages.dev/api/cv" download="Eslam-Osama-CV.pdf">Download CV</a></div></div>
