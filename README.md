@@ -1,6 +1,6 @@
 # portfolio-site
 
-Public portfolio site for Eslam Osama. React + Vite, front end only, no backend code here.
+Public portfolio site for Eslam Osama. React + Vite public site. Content is served by a separate API (portfolio-api).
 
 Projects are loaded from the API in the `portfolio-api` repo. Projects are managed from the `portfolio-admin` dashboard.
 

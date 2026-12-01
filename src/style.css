@@ -53,3 +53,5 @@ textarea{min-height:90px;resize:vertical}
 .grid2{display:grid;gap:16px;grid-template-columns:1fr}@media(min-width:760px){.grid2{grid-template-columns:repeat(2,1fr)}}
 .cc{padding:16px}.cc h3{font-size:17px}.cc .links{margin-top:12px}
 @media(max-width:620px){.hide-sm{display:none}nav{gap:12px}}
+
+.sg{font-size:14px;font-weight:600;margin:18px 0 10px;opacity:.7}
